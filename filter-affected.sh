@@ -2,9 +2,13 @@
 
 #set -x
 
-readonly affected="$(sed -e '/affected/,$ { p; }; d' < "$1" | sed -e '1d; /\t/ {p ;}; d' | cut --fields=1)"
+readonly EVENTS_LOG="$1"
 
-cd "$(dirname "$0")"
+readonly MY="$(dirname "$0")"
+
+readonly affected="$("$MY"/print-section_affected "$EVENTS_LOG" | cut --fields=1)"
+
+cd "$MY"
 
 . rebuild-functions.sh
 
