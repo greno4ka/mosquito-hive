@@ -6,7 +6,5 @@
 #set -x
 
 rpm -qp $(getRPMForPkgnames "$@") --qf='%{SOURCERPM}\n' \
-| while read f; do
-    echo "${f%%.src.rpm}"
-done \
+| sed -e 's:\.src\.rpm$::' \
 | sort -u
