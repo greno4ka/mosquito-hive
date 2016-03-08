@@ -1,0 +1,4 @@
+#!/bin/bash
+
+"$(dirname "$0")"/restrict-rel-1 "$1" | \
+"$(dirname "$0")"/restrict-rel-2 "$1"
