@@ -1,0 +1,17 @@
+#!/bin/bash
+
+set -e
+
+readonly REL="$1"
+
+# TODO: use temp file
+readonly WORKSET="$2"
+
+export WORKSET REL
+
+# make it empty:
+echo -n > "$WORKSET"
+
+"$(dirname "$0")"/closure_appendProcess.sh
+
+cat "$WORKSET"
