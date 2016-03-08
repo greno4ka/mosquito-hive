@@ -6,5 +6,5 @@
 #set -x
 
 rpm -qp $(getRPMForPkgnames "$@") --qf='%{SOURCERPM}\n' \
-| sed -e 's:\.src\.rpm$::' \
-| sort -u
+| sed -e 's:\.src\.rpm$::'
+#| sort -u
