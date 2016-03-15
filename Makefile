@@ -46,4 +46,12 @@ nodes-of-cycles-%: %
 	| sort -u > $@
 
 %-inv: %
-	./invert-rel < $< > $@
+	./invert-rel < $< \
+	| sort -k1 > $@
+
+nonbuildable-%: nodes-of-cycles-% %-inv
+	./closure $*-inv $@ < $<
+
+buildable-%: nonbuildable-% %
+	comm -1 -3 <(sort -u < $<) <(cut -d' ' --fields=1 $* | sort -u) \
+	> $@
