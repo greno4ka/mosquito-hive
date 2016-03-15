@@ -21,7 +21,9 @@ bin-list-python3_so: events.5.1.log
 	./print-section_unmets $< | cut -d'#' --fields=1 | sort -u \
 	| join -t$$'\t' -2 2 - <(sort -t$$'\t' -k2 < /ALT/Sisyphus/x86_64/base/contents_index) \
 	| egrep '/python3.*/.*\.so$$' \
-	| cut -d$$'\t' --fields=1 | uniq \
+	| cut -d$$'\t' --fields=1 \
+	| fgrep -x -v python3-test \
+	| uniq \
 	> $@
 
 src-list-%: bin-list-%
