@@ -44,3 +44,6 @@ nodes-of-cycles-%: %
 	join -1 2 <(sort -k2 < $<) $< -o 1.1,2.2 \
 	| egrep -x '(.*) \1' | cut -d' ' --fields=1 \
 	| sort -u > $@
+
+%-inv: %
+	./invert-rel < $< > $@
