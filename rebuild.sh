@@ -2,7 +2,7 @@
 
 . "$(dirname "$0")"/rebuild-functions.sh
 
-search_files=/space/ALT/Sisyphus/files/SRPMS
+search_files=/ALT/Sisyphus/files/SRPMS
 
 mkdir -p error success
 for p in "$@"; do

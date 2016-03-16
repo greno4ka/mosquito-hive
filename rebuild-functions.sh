@@ -9,7 +9,7 @@ getFileForPkgname() {
 }
 
 getRPMForPkgnames() {
-    local search_files='/space/ALT/Sisyphus/@(x86_64|noarch)/RPMS.classic'
+    local search_files='/ALT/Sisyphus/@(x86_64|noarch)/RPMS.classic'
 
     for p in "$@"; do
 	getFileForPkgname "$p"
