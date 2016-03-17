@@ -7,10 +7,10 @@ ufb-1-%: src-list-% ufb-1.xz
 ufb-%: bin-list-% ufb-1-%
 	./restrict-rel-2 $< < ufb-1-$* > $@
 
-bin-list_ufb-1-%: ufb-1-%
+bin-list_ufb-%: ufb-%
 	cut -d' ' --fields=2 < $< | sort -u > $@
 
-bin-src-list_ufb-1-%: bin-list_ufb-1-%
+bin-src-list_ufb-%: bin-list_ufb-%
 	paste $< <(xargs ./list-srpms-for-rpms.sh < $< | ./stripVerRel) > $@
 
 src-ufb-1-%: bin-src-list_ufb-1-% ufb-1-%
