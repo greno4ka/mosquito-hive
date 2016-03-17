@@ -39,6 +39,10 @@ src-list-python3_too_early: src-list-libpython3 src-list-python3_so
 	cat $^ | sort -u \
 	> $@
 
+bin-list-python3_too_early: bin-list-libpython3 bin-list-python3_so
+	cat $^ | sort -u \
+	> $@
+
 src-list-tobuild-%: src-ufb-1-% src-list-%
 	cut -d' ' -f2 $< | sort -u | join - <(./strip-comments-from-affected.sh < python3-pkgs-list) | fgrep -v -x -f src-list-$* \
 	> $@
