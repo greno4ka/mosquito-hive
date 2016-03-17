@@ -4,6 +4,9 @@ SHELL=/bin/bash
 ufb-1-%: src-list-% ufb-1.xz
 	xzcat ufb-1.xz | ./restrict-rel-1 $< > $@
 
+ufb-%: bin-list-% ufb-1-%
+	./restrict-rel-2 $< < ufb-1-$* > $@
+
 bin-list_ufb-1-%: ufb-1-%
 	cut -d' ' --fields=2 < $< | sort -u > $@
 
