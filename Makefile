@@ -38,7 +38,7 @@ bin-list-libpython3: events.5.1.log
 	| grep -v -e '-debuginfo$$' \
 	> $@
 
-bin-list-python3_too_early: bin-list-libpython3 bin-list-python3_so
+bin-list-python3_too_early: bin-list-libpython3 bin-list-python3_so bin-list-python3_too_early.extra
 	cat $^ | sort -u \
 	> $@
 
