@@ -43,6 +43,18 @@ bin-list-python3_too_early-with-extra: bin-list-python3_too_early bin-list-pytho
 	cat $^ | sort -u \
 	> $@
 
+# This rule was used to help to order the 1st stage python3 rebuild.
+# The idea was like that:
+#
+# python3_too_early must be built on 2nd stage in a single task.
+# We want to be able to run that task in test-only mode as early as possible.
+#
+# All python3-* build-deps of the pkgs from python3_too_early must be rebuilt
+# on the 1st stage to be usable on 2nd stage.
+#
+# And here we compute the list of such deps (to rebuild them on 1st stage first).
+#
+# % is meant to be python3_too_early in the case described.
 src-list-tobuild-%: src-ufb-1-% src-list-%
 	cut -d' ' -f2 $< | sort -u | join - <(./strip-comments-from-affected.sh < python3-pkgs-list) | fgrep -v -x -f src-list-$* \
 	> $@
