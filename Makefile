@@ -13,11 +13,8 @@ bin-list_ufb-%: ufb-%
 bin-src-list_ufb-%: bin-list_ufb-%
 	paste $< <(xargs ./list-srpms-for-rpms.sh < $< | ./stripVerRel) > $@
 
-src-ufb-1-%: bin-src-list_ufb-1-% ufb-1-%
-	sort -k2 < ufb-1-$* | join -1 2 - $< -o 1.1,2.2 | sort -u | sort -k1 > $@
-
-src-ufb-%: src-ufb-1-% src-list-%
-	./restrict-rel-2 src-list-$* < $< > $@
+src-ufb-%: bin-src-list_ufb-% ufb-%
+	sort -k2 < ufb-$* | join -1 2 - $< -o 1.1,2.2 | sort -u | sort -k1 > $@
 
 
 bin-list-python3_so: events.5.1.log
