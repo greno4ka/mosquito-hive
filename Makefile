@@ -56,8 +56,11 @@ bin-list-python3_too_early-with-extra: bin-list-python3_too_early bin-list-pytho
 #
 # % is meant to be python3_too_early in the case described.
 src-list-tobuild-%: src-ufb-1-% src-list-%
-	cut -d' ' -f2 $< | sort -u | join - <(./strip-comments-from-affected.sh < python3-pkgs-list) | fgrep -v -x -f src-list-$* \
+	cut -d' ' -f2 $< | sort -u \
+	| join - <(./strip-comments-from-affected.sh < python3-pkgs-list) \
+	| fgrep -v -x -f src-list-$* \
 	> $@
+
 nodes-of-cycles-%: %
 	join -1 2 <(sort -k2 < $<) $< -o 1.1,2.2 \
 	| egrep -x '(.*) \1' | cut -d' ' --fields=1 \
