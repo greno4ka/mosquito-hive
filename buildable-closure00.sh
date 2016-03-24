@@ -20,7 +20,7 @@ readonly TOBUILD="$2"
 make src-list-"$WHAT" src-ufb-"$WHAT"
 cp src-list-"$WHAT" "$TOBUILD"
 cp src-ufb-"$WHAT" "$TOBUILD".constraints
-
+sed -e 's:$: FTBFS:' < src-list-FTBFS >> "$TOBUILD".constraints
 
 # Then, invoke:
 # WARNING: it'll overwrite "$TOBUILD".constraints and--of course--"$TOBUILD".buildable
