@@ -19,7 +19,7 @@ readonly TOBUILD="$2"
 
 make src-list-"$WHAT" src-ufb-"$WHAT"
 cp src-list-"$WHAT" "$TOBUILD"
-cp src-ufb-"$WHAT" "$TOBUILD".constraints
+fgrep -x -v -f SOLVED.constraints < src-ufb-"$WHAT" > "$TOBUILD".constraints
 sed -e 's:$: FTBFS:' < src-list-FTBFS >> "$TOBUILD".constraints
 
 # Then, invoke:
