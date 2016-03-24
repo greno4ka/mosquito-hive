@@ -36,8 +36,9 @@ bin-list-libpython3: events.5.1.log
 	> $@
 
 bin-list-python3_too_early: bin-list-libpython3 bin-list-python3_so
-	cat $^ | sort -u \
-	> $@
+	cat $^ \
+	| egrep -x -v 'python.*-module-mistune' \
+	| sort -u > $@
 
 bin-list-python3_too_early-with-extra: bin-list-python3_too_early bin-list-python3_too_early.extra
 	cat $^ | sort -u \
