@@ -1,24 +1,25 @@
+MY=.
 SHELL=/bin/bash
 #LC_ALL=C
 
 ufb-1-%: src-list-% ufb-1.xz
-	xzcat ufb-1.xz | ./restrict-rel-1 $< > $@
+	xzcat ufb-1.xz | $(MY)/restrict-rel-1 $< > $@
 
 ufb-%: bin-list-% ufb-1-%
-	./restrict-rel-2 $< < ufb-1-$* > $@
+	$(MY)/restrict-rel-2 $< < ufb-1-$* > $@
 
 bin-list_ufb-%: ufb-%
 	cut -d' ' --fields=2 < $< | sort -u > $@
 
 bin-src-list_ufb-%: bin-list_ufb-%
-	paste $< <(xargs ./list-srpms-for-rpms.sh < $< | ./stripVerRel) > $@
+	paste $< <(xargs $(MY)/list-srpms-for-rpms.sh < $< | $(MY)/stripVerRel) > $@
 
 src-ufb-%: bin-src-list_ufb-% ufb-%
 	sort -k2 < ufb-$* | join -1 2 - $< -o 1.1,2.2 | sort -u | sort -k1 > $@
 
 
 bin-list-python3_so: events.5.1.log
-	./print-section_unmets $< | cut -d'#' --fields=1 | sort -u \
+	$(MY)/print-section_unmets $< | cut -d'#' --fields=1 | sort -u \
 	| join -t$$'\t' -2 2 - <(sort -t$$'\t' -k2 < /ALT/Sisyphus/x86_64/base/contents_index) \
 	| egrep '/python3.*/.*\.so$$' \
 	| cut -d$$'\t' --fields=1 \
@@ -27,7 +28,7 @@ bin-list-python3_so: events.5.1.log
 	> $@
 
 src-list-%: bin-list-%
-	./list-srpms-for-rpms.sh $$(cat $<) | sort -u | ./stripVerRel \
+	$(MY)/list-srpms-for-rpms.sh $$(cat $<) | sort -u | $(MY)/stripVerRel \
 	> $@
 
 bin-list-libpython3: events.5.1.log
@@ -57,7 +58,7 @@ bin-list-python3_too_early-with-extra: bin-list-python3_too_early bin-list-pytho
 # % is meant to be python3_too_early in the case described.
 src-list-tobuild-%: src-ufb-1-% src-list-%
 	cut -d' ' -f2 $< | sort -u \
-	| join - <(./strip-comments-from-affected.sh < python3-pkgs-list) \
+	| join - <($(MY)/strip-comments-from-affected.sh < python3-pkgs-list) \
 	| fgrep -v -x -f src-list-$* \
 	> $@
 
@@ -67,11 +68,11 @@ nodes-of-cycles-%: %
 	| sort -u > $@
 
 %-inv: %
-	./invert-rel < $< \
+	$(MY)/invert-rel < $< \
 	| sort -k1 > $@
 
 nonbuildable-%: nodes-of-cycles-% %-inv
-	./closure $*-inv $@ < $<
+	$(MY)/closure $*-inv $@ < $<
 
 buildable-%: nonbuildable-% %
 	comm -1 -3 <(sort -u < $<) <(cut -d' ' --fields=1 $* | sort -u) \
