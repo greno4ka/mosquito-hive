@@ -1,7 +1,11 @@
 shopt -s extglob
 
 getFileForPkgname() {
-    for f in $search_files/"$1"-*([^-])-*([^-]).*([^.]).rpm; do
+    local prefix_extglob="$1"
+    local p="$2"
+    local suffix_extglob="$3"
+
+    for f in $prefix_extglob"$p"-*([^-])-*([^-])$suffix_extglob; do
 	echo "$f"
 	# Usually, we expect only a single file.
 	return
@@ -9,10 +13,11 @@ getFileForPkgname() {
 }
 
 getRPMForPkgnames() {
-    local search_files='/ALT/Sisyphus/@(x86_64|noarch)/RPMS.classic'
-
     for p in "$@"; do
-	getFileForPkgname "$p"
+	getFileForPkgname \
+	    '/ALT/Sisyphus/@(x86_64|noarch)/RPMS.classic'/ \
+	    "$p" \
+	    '.*([^.]).rpm'
     done
 }
 
