@@ -1,34 +1,44 @@
-#!/bin/bash
+#!/bin/bash -e
+
+readonly p="$1"
+shift
+
+# Shorter message is more human-readable
+# (and can be printed earlier):
+echo "$p" start
+
+# If there has been a SUCCESSful build already,
+# we want to SKIP based on $p (without ver-rel).
+if fgrep -q --line-regexp "$p" < srpms-to-skip; then
+    echo "$p" SKIP
+    exit 0
+fi
+
 
 . "$(dirname "$0")"/rebuild-functions.sh
 
 search_files=/ALT/Sisyphus/files/SRPMS
 
 mkdir -p error success
-for p in "$@"; do
-    f="$(getFileForPkgname "$p")"
-    exactP="$(basename "${f%%.src.rpm}")"
 
-    #echo -n "$exactP "
-    # Shorter message is more human-readable:
-    echo -n "$p "
+readonly f="$(getFileForPkgname "$p")"
+readonly exactP="$(basename "${f%%.src.rpm}")"
 
-    # If there has been a SUCCESSful build already,
-    # we want to SKIP based on $p (without ver-rel).
-    #
+    #echo "$exactP start"
+
     # If it is known that the package FAILED TO BUILD in Sisyphus,
     # we want to SKIP based on $exactP: perhaps,
     # it has been fixed already in a new release.
-    if fgrep -q --line-regexp "$p"$'\n'"$exactP" < srpms-to-skip; then
-	echo SKIP
-	continue
+    if fgrep -q --line-regexp "$exactP" < srpms-to-skip; then
+	echo "$exactP" SKIP
+	exit 0
     fi
 
     if ./hsh "$f" &> hsh-rebuild-"$exactP".log; then
-	echo SUCCESS
+	echo "$exactP" SUCCESS
 	mv hsh-rebuild-"$exactP".log success/"$exactP"
     else
-	echo ERROR
+	echo "$exactP" ERROR
 	mv hsh-rebuild-"$exactP".log error/"$exactP"
     fi
-done
+
