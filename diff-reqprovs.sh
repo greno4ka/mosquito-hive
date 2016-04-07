@@ -1,9 +1,9 @@
 #!/bin/bash
 
-readonly current=/beehive/logs/Sisyphus-x86_64/current/success
-readonly previous=/beehive/logs/Sisyphus-x86_64/archive/2016/0404/success
+readonly current=success
+readonly previous=~/beehive-logs/2016-04-06/success
 
-readonly PATTERN='^((|\+|-)Requires: |(Adding|Removing) .* dep)'
+readonly PATTERN='^((Requires|Provides): |(Adding|Removing) .* dep)'
 
 mkdir -p current previous
 
