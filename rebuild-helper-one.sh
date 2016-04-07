@@ -17,7 +17,9 @@ fi
 
 . "$(dirname "$0")"/rebuild-functions.sh
 
-search_files=/ALT/Sisyphus/files/SRPMS
+if [[ -z "$search_files" ]]; then
+    search_files=/ALT/Sisyphus/files/SRPMS
+fi
 
 mkdir -p error success
 
