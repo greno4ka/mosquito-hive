@@ -19,4 +19,4 @@ done
 
 # Then, to view, run for example:
 #
-#   diff -dr -U0 previous current | less
+#   diff -dr -U0 grep-{previous,current} | less
