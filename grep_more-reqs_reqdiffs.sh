@@ -1,21 +1,41 @@
 #!/bin/bash
 
-readonly current=/beehive/logs/Sisyphus-x86_64/current/success
-readonly previous=/beehive/logs/Sisyphus-x86_64/archive/2016/0404/success
+readonly current=../grep-current
+readonly previous=~/beehive-logs/2016-04-04/success
 
 readonly PATTERN='^((|\+|-)Requires: |(Adding|Removing) .* dep)'
 
+readonly MY="$(dirname "$0")"
+. "$MY"/rebuild-functions.sh
+
+main()
+{
+
 mkdir -p grep-{current,previous}
 
+local l exactP p
 for l in "$current"/*; do
-    p="${l##$current/}"
+    exactP="${l##$current/}"
+    p="$(pkgnameWithoutVerRel "$exactP")"
 
     # Please manually de-activate this if the PATTERN has changed:
-    [[ -e grep-current/"$p" ]] && continue
+    if [[ -e grep-current/"$p" ]]; then
+	:
+    else
+	#egrep "$PATTERN" <"$l" >grep-current/"$p"
+	cp "$l" grep-current/"$p"
+    fi
 
-    egrep "$PATTERN" <"$l" >grep-current/"$p"
-    egrep "$PATTERN" <"$previous/$p" >grep-previous/"$p"
+    if [[ -e ../grep-previous/"$exactP" ]]; then
+	cp ../grep-previous/"$exactP" grep-previous/"$p"
+    else
+	egrep "$PATTERN" <"$(getFileForPkgname "$previous/" "$p" '')" >grep-previous/"$p"
+    fi
 done
+
+}
+
+main "$@"
 
 # Then, to view, run for example:
 #
