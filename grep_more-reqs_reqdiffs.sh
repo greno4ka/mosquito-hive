@@ -29,7 +29,8 @@ for l in "$current"/*; do
     if [[ -e ../grep-previous/"$exactP" ]]; then
 	cp ../grep-previous/"$exactP" grep-previous/"$p"
     else
-	egrep "$PATTERN" <"$(getFileForPkgname "$previous/" "$p" '')" >grep-previous/"$p"
+	zcat <"$(getFileForPkgname "$previous/" "$p" '.gz')" \
+	    | egrep "$PATTERN" >grep-previous/"$p"
     fi
 done
 
