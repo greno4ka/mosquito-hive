@@ -4,34 +4,48 @@ set -e
 set -x
 
 # Perhaps, put/take them from env:
-readonly TOBUILD="$1"
+readonly TODELETE="$1"
 # readonly WORKSET="$2"
-# readonly WORKCONSTRAINTS="$3"
-readonly WORKSET="$TOBUILD".buildable
-readonly WORKCONSTRAINTS="$TOBUILD".constraints
+readonly WORKSET="$TODELETE".deletable
+readonly BINDEPS="$TODELETE".bin-deps
+readonly SRCDEPS="$TODELETE".src-deps
 
 readonly MY="$(dirname "$0")"
 
-readonly new="$(cat)"
-echo -E "$new" >> "$WORKSET"
+readonly del_bin="$(cat)"
+echo -E "$del_bin" >> "$WORKSET"
 # ...and run the pipe after WORKSET has been updated:
 
-# First, update WORKCONSTRAINTS:
-# throw away the ones that have been satisfied by by $new.
+# First, update BINDEPS:
+# throw away the ones that have been satisfied by by $del_bin.
 #
 # (Giving the intermediate result in argv could help accomplish the needed
 # synchronisation:
-# WORKCONSTRAINTS would be overwritten only after it is used.
+# BINDEPS would be overwritten only after it is used.
 # But such argv is too long for grep... so using the bash's "inplace file".)
-{ fgrep -x -v -f <("$MY"/restrict-rel-2 <(echo -E "$new") < "$WORKCONSTRAINTS") \
-    < "$WORKCONSTRAINTS" \
+{ fgrep -x -v -f <("$MY"/restrict-rel-1 <(echo -E "$del_bin") < "$BINDEPS") \
+    < "$BINDEPS" \
     || [[ $? == 1 ]]
-} | sponge "$WORKCONSTRAINTS"
+} | sponge "$BINDEPS"
 
-# Then, output the list of the newly buildable srpms
+# Update src deps
+del_src="$(echo "$del_bin" | join bin-src-list - -o 1.2)"
+{ fgrep -x -v -f <("$MY"/restrict-rel-1 <(echo -E "$del_src") < "$SRCDEPS") \
+    < "$SRCDEPS" \
+    || [[ $? == 1 ]]
+} | sponge "$SRCDEPS"
+
+# Then, output the list of the newly deletable srpms
 # (those that have just got unconstrained
+# by being not depended upon anymore
 # and have not already been in WORKSET):
-cut -d' ' --fields=1 < "$WORKCONSTRAINTS" | sort -u \
-    | comm -2 -3 "$TOBUILD" - \
+{
+    cut -d' ' --fields=2 < "$BINDEPS"
+    cut -d' ' --fields=2 < "$SRCDEPS"
+    # Here, we output the bin pkgs that are still used.
+    # Then, we filter them out from TODELETE.
+} \
+| sort -u \
+    | comm -2 -3 "$TODELETE" - \
     | { fgrep -x -v -f "$WORKSET" || [[ $? == 1 ]]; } \
     | ifne "$0" "$@"
