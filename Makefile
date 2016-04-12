@@ -14,6 +14,14 @@ bin-list_ufb-%: ufb-%
 bin-src-list_%: bin-list_%
 	paste $< <(xargs $(MY)/list-srpms-for-rpms.sh < $< | $(MY)/stripVerRel) > $@
 
+# TODO: use the following.
+# An alternative implementation of the bin-src map:
+bin-src.list: bin.list src.list
+	sort -k5 bin.list \
+	| join -1 5 -2 3 - src.list -o 1.1,2.1 \
+	| sort -k1 \
+	> $@
+
 src-ufb-%: bin-src-list_ufb-% ufb-%
 	sort -k2 < ufb-$* | join -1 2 - $< -o 1.1,2.2 | sort -u | sort -k1 > $@
 
