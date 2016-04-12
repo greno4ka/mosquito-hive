@@ -11,7 +11,7 @@ ufb-%: bin-list-% ufb-1-%
 bin-list_ufb-%: ufb-%
 	cut -d' ' --fields=2 < $< | sort -u > $@
 
-bin-src-list_ufb-%: bin-list_ufb-%
+bin-src-list_%: bin-list_%
 	paste $< <(xargs $(MY)/list-srpms-for-rpms.sh < $< | $(MY)/stripVerRel) > $@
 
 src-ufb-%: bin-src-list_ufb-% ufb-%
