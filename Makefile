@@ -18,7 +18,7 @@ bin-src-list_%: bin-list_%
 # An alternative implementation of the bin-src map:
 bin-src.list: bin.list src.list
 	sort -k5 bin.list \
-	| join -1 5 -2 3 - src.list -o 1.1,2.1 \
+	| join -1 5 -2 3 - <(sort -k3 src.list) -o 1.1,2.1 \
 	| sort -k1 \
 	> $@
 
