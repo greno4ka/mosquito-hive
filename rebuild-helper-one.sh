@@ -44,6 +44,8 @@ rebuild_helper_one() {
 	echo "$exactP" ERROR
 	mv hsh-rebuild-"$exactP".log error/"$exactP"
     fi
+
+    echo "$exactP" >>built-srpms
 }
 
 rebuild_helper_one "$@"
