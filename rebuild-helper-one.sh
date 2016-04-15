@@ -3,6 +3,11 @@
 . "$(dirname "$0")"/rebuild-functions.sh
 
 rebuild_helper_one() {
+    local num=
+    case "$1" in
+	-*([0-9])) num="${1#-}"; shift;;
+    esac
+
     local -r p="$1"
     shift
 
@@ -37,7 +42,7 @@ rebuild_helper_one() {
 	exit 0
     fi
 
-    if ./hsh "$f" &> hsh-rebuild-"$exactP".log; then
+    if ./hsh ${num:+--number=$num} ~/hasher$num "$f" &> hsh-rebuild-"$exactP".log; then
 	echo "$exactP" SUCCESS
 	mv hsh-rebuild-"$exactP".log success/"$exactP"
     else
