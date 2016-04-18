@@ -9,6 +9,5 @@ readonly MY="$(dirname "$0")"
 
 time \
     parallel --jobs "$JOBS" --load "$(( NPROCS - 1 ))" \
-    --eta \
     "$MY/rebuild-helper-one.sh -{%} {}" \
     ::: "$@"
