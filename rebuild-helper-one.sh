@@ -13,7 +13,7 @@ rebuild_helper_one() {
 
     # Shorter message is more human-readable
     # (and can be printed earlier):
-    echo "$p" start
+    echo ${num:+"[$num]"} "$p" start
 
     # If there has been a SUCCESSful build already,
     # we want to SKIP based on $p (without ver-rel).
@@ -42,12 +42,12 @@ rebuild_helper_one() {
 	exit 0
     fi
 
-    if ./hsh ${num:+--number=$num} ~/hasher$num "$f" &> hsh-rebuild-"$exactP".log; then
-	echo "$exactP" SUCCESS
-	mv hsh-rebuild-"$exactP".log success/"$exactP"
+    if ./hsh ${num:+--number=$num} ~/hasher$num "$f" &> hsh$num-rebuild-"$exactP".log; then
+	echo ${num:+"[$num]"} "$exactP" SUCCESS
+	mv hsh$num-rebuild-"$exactP".log success/"$exactP"
     else
-	echo "$exactP" ERROR
-	mv hsh-rebuild-"$exactP".log error/"$exactP"
+	echo ${num:+"[$num]"} "$exactP" ERROR
+	mv hsh$num-rebuild-"$exactP".log error/"$exactP"
     fi
 
     echo "$exactP" >>built-srpms
