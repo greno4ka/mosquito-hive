@@ -1,4 +1,6 @@
 #!/bin/bash
+set -e
+set -o pipefail
 
 sort -u \
 | join - /ALT/Sisyphus/files/list/src.list -o 2.3 \
