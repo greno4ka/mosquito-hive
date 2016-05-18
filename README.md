@@ -1,7 +1,10 @@
 `mosquito-hive` -- Simple scripts to rebuild a collection of packages
 in hasher.
 
-The results are reported in a way similar to the beehive of ALT Sisyphus.
+The results are reported in a way similar to the
+[beehive](http://git.altlinux.org/beehive/logs/Sisyphus-x86_64/latest/error/)
+of ALT Sisyphus, which regularly sends its reports to
+[sisyphus-cybertalk](https://lists.altlinux.org/pipermail/sisyphus-cybertalk/).
 
 ## Features
 
