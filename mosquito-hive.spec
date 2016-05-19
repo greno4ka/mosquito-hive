@@ -42,12 +42,12 @@ packaged yet).
 %install
 # Helpers:
 mkdir -p %buildroot%_datadir/%name
-install --preserve-timestamps -m 755 rebuild-helper-one.sh -t %buildroot%_datadir/%name/
+install --preserve-timestamps -m 755 rebuild1.sh -t %buildroot%_datadir/%name/
 install --preserve-timestamps -m 644 rebuild-functions.sh -t %buildroot%_datadir/%name/
 
 # Executables to be run by the user:
 mkdir -p %buildroot%_bindir
-ln -s "$(relative %_datadir/%name/rebuild-helper-one.sh %_bindir/mosquito-rebuild-helper-one)" -T %buildroot%_bindir/mosquito-rebuild-helper-one
+ln -s "$(relative %_datadir/%name/rebuild1.sh %_bindir/_)" -T %buildroot%_bindir/mosquito-rebuild1
 install --preserve-timestamps -m 755 rebuild.sh -T %buildroot%_bindir/mosquito-rebuild
 
 %files

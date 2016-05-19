@@ -7,7 +7,7 @@ readonly MY
 
 . "$MY"/rebuild-functions.sh
 
-rebuild_helper_one() {
+rebuild1() {
     if [[ -x ./hsh ]]; then
 	local -r HSH=./hsh
     else
@@ -69,4 +69,4 @@ rebuild_helper_one() {
     echo "$exactP" >>srpms-build-attempted
 }
 
-rebuild_helper_one "$@"
+rebuild1 "$@"
