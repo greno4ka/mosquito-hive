@@ -1,9 +1,7 @@
 #!/bin/bash
 
-readonly JOBS="$1"
-shift
-readonly NPROCS="$1"
-shift
+readonly JOBS="$1"; shift
+readonly NPROCS="$1"; shift
 
 readonly MY="$(dirname "$0")"
 
