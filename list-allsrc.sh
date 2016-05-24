@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash4
 # Basically, the inverse to ./list-allbin.sh.
 set -e
 set -o pipefail

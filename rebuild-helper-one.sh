@@ -1,4 +1,4 @@
-#!/bin/bash -e
+#!/bin/bash4 -e
 
 . "$(dirname "$0")"/rebuild-functions.sh
 

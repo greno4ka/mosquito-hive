@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash4
 
 # while read p rest; do
 #     case "$p" in

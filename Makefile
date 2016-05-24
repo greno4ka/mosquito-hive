@@ -1,5 +1,5 @@
 MY=.
-SHELL=/bin/bash
+SHELL=/bin/bash4
 #LC_ALL=C
 
 ufb-1-%: src-list-% ufb-1.xz

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash4
 
 readonly JOBS="$1"; shift
 readonly NPROCS="$1"; shift

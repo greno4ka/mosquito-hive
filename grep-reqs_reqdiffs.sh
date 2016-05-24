@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash4
 
 readonly current=/beehive/logs/Sisyphus-x86_64/current/success
 readonly previous=/beehive/logs/Sisyphus-x86_64/archive/2016/0404/success

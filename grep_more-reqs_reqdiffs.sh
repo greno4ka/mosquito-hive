@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash4
 
 readonly current=../grep-current
 readonly previous=~/beehive-logs/2016-04-04/success

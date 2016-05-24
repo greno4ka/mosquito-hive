@@ -1,3 +1,6 @@
+#!/bin/bash4
+# The shebang is needed to specify the version of bash,
+# not because this is an executable.
 shopt -s extglob
 
 getFileForPkgname() {

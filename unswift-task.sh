@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash4
 
 # unswift-task.sh: rebuild built subtasks from a task (in that order)
 

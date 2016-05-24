@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash4
 
 readonly current=success
 readonly previous=~/beehive-logs/2016-04-06/success
