@@ -14,6 +14,7 @@ Source: %name-%version.tar
 Requires: hasher
 
 BuildArch: noarch
+BuildPreReq: bash4
 BuildPreReq: rpm-build-licenses
 
 %description
@@ -49,6 +50,9 @@ install --preserve-timestamps -m 644 rebuild-functions.sh -t %buildroot%_datadir
 mkdir -p %buildroot%_bindir
 ln -s "$(relative %_datadir/%name/rebuild1.sh %_bindir/_)" -T %buildroot%_bindir/mosquito-rebuild1
 install --preserve-timestamps -m 755 rebuild.sh -T %buildroot%_bindir/mosquito-rebuild
+
+# For shell.req:
+export BASHOPTS=extglob
 
 %files
 %_bindir/*
