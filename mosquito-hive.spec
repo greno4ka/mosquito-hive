@@ -52,7 +52,7 @@ ln -s "$(relative %_datadir/%name/rebuild1.sh %_bindir/_)" -T %buildroot%_bindir
 install --preserve-timestamps -m 755 rebuild.sh -T %buildroot%_bindir/mosquito-rebuild
 
 # For shell.req:
-export BASHOPTS=extglob
+%global __spec_autodep_custom_pre export BASHOPTS=extglob
 
 %files
 %_bindir/*
