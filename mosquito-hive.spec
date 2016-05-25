@@ -56,7 +56,7 @@ install --preserve-timestamps -m 755 rebuild.sh -T %buildroot%_bindir/mosquito-r
 
 %files
 %_bindir/*
-%_datadir/%name/*
+%_datadir/%name
 %doc README.md
 
 %changelog
