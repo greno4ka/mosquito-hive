@@ -1,5 +1,7 @@
 #!/bin/bash4 -e
+set -o pipefail
 
-for p in "$@"; do
-    mosquito-rebuild1 "$p"
-done
+time \
+    xargs -I'{}' \
+    -- \
+    mosquito-rebuild1

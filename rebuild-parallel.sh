@@ -1,12 +1,12 @@
-#!/bin/bash4
+#!/bin/bash4 -e
+set -o pipefail
 
 readonly JOBS="$1"; shift
 readonly NPROCS="$1"; shift
 
-readonly MY="$(dirname "$0")"
-
 time \
     parallel --jobs "$JOBS" --load "$(( NPROCS - 1 ))" \
     --ungroup \
-    "$MY/rebuild1.sh -{%} {}" \
-    ::: "$@"
+    --halt 1 \
+    -- \
+    mosquito-rebuild1 '-{%}' '{}'

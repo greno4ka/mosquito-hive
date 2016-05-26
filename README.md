@@ -22,7 +22,7 @@ packaged yet).
 
 ## rebuild selected SRPMS -- `mosquito-rebuild`
 
-The packages are given by their names as arguments on the command line.
+The packages are given by their names as lines on stdin.
 
 `SRPMDIR` environment variable specifies the place to search for the
 .src.rpm files (`/ALT/Sisyphus/files/SRPMS` by default, if `SRPMDIR` is
@@ -40,7 +40,7 @@ As for the list of selected pkgs, it is common to make a file with the
 list once and then run further iterations of `mosquito-rebuild` like
 this:
 
-    mosquito-rebuild $(<srclist-some_description)
+    mosquito-rebuild <srclist-some_description
 
 A minimal set of tools to help make such lists is provided; see below.
 
