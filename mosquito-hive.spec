@@ -23,6 +23,7 @@ Simple scripts to rebuild a collection of packages
 in hasher.
 
 The results are reported in a way similar to the beehive of ALT Sisyphus.
+The build progress is reported in a way similar to girar of ALT Sisyphus.
 
 Features:
 
@@ -36,7 +37,7 @@ Features:
   (based on the logs)
 
 The features beyond the first bullet are WORK-IN-PROGRESS (not
-packaged yet).
+packaged yet, but saved in Git).
 
 %prep
 %setup

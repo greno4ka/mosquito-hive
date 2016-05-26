@@ -6,6 +6,12 @@ The results are reported in a way similar to the
 of ALT Sisyphus, which regularly sends its reports to
 [sisyphus-cybertalk](https://lists.altlinux.org/pipermail/sisyphus-cybertalk/).
 
+The build progress is reported in a way similar to
+[girar](http://git.altlinux.org/tasks/index/sisyphus/failed/)
+of ALT Sisyphus, which immediately after the completion of a task
+sends its reports to
+[sisyphus-incominger](https://lists.altlinux.org/pipermail/sisyphus-incominger/).
+
 ## Features
 
 * rebuild selected SRPMS
@@ -18,7 +24,7 @@ of ALT Sisyphus, which regularly sends its reports to
   (based on the logs)
 
 The features beyond the first bullet are WORK-IN-PROGRESS (not
-packaged yet).
+packaged yet, but saved in Git).
 
 ## rebuild selected SRPMS -- `mosquito-rebuild`
 
