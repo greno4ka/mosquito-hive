@@ -14,8 +14,9 @@ Source: %name-%version.tar
 Requires: hasher
 
 BuildArch: noarch
-BuildPreReq: bash4
 BuildPreReq: rpm-build-licenses
+# My scripts use it, and hence shell.req uses it:
+BuildPreReq: /bin/bash4
 
 %description
 Simple scripts to rebuild a collection of packages
