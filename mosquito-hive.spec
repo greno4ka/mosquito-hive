@@ -1,5 +1,5 @@
 Name: mosquito-hive
-Version: 0.1
+Version: 0.2
 Release: alt1
 
 Summary: rebuild a collection of packages in hasher
@@ -62,6 +62,10 @@ install --preserve-timestamps -m 755 rebuild.sh -T %buildroot%_bindir/mosquito-r
 %doc README.md
 
 %changelog
+* Thu May 26 2016 Ivan Zakharyaschev <imz@altlinux.org> 0.2-alt1
+- rebuild: take the list from stdin lines.
+  (UI unified with my other scripts: pregirar.)
+
 * Wed May 18 2016 Ivan Zakharyaschev <imz@altlinux.org> 0.1-alt1
 - initial build for ALT Linux Sisyphus.
   (Only mosquito-rebuild is packaged; the rest is WIP.)
