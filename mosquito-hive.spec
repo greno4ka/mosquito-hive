@@ -1,5 +1,5 @@
 Name: mosquito-hive
-Version: 0.2
+Version: 0.2.1
 Release: alt1
 
 Summary: rebuild a collection of packages in hasher
@@ -62,6 +62,11 @@ ln -s "$(relative %_datadir/%name/rebuild %_bindir/_)" -T %buildroot%_bindir/mos
 %doc README.md
 
 %changelog
+* Fri May 27 2016 Ivan Zakharyaschev <imz@altlinux.org> 0.2.1-alt1
+- hide rebuild1 (the handler for a single arg) from PATH, because a
+  user gets nothing from it compared to mosquito-rebuild (many args).
+- rebuild: show the command being run (to let the user know more).
+
 * Thu May 26 2016 Ivan Zakharyaschev <imz@altlinux.org> 0.2-alt1
 - rebuild: take the list from stdin lines.
   (UI unified with my other scripts: pregirar.)
