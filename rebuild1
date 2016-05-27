@@ -1,8 +1,6 @@
 #!/bin/bash4 -e
 
-ME="$(realpath "$0")"
-readonly ME
-MY="$(dirname "$ME")"
+MY="$(dirname "$(realpath "$0")")"
 readonly MY
 
 . "$MY"/rebuild-functions.sh

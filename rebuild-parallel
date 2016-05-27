@@ -1,5 +1,16 @@
 #!/bin/bash4 -e
 set -o pipefail
+
+# How we have been called.
+PROG="$(basename "$0")"
+PROG="${PROG%-parallel}"
+readonly PROG
+
+# For this to work, the program should be installed into PATH
+# with a symlink to the place where all my scripts are.
+MY="$(dirname "$(realpath "$0")")"
+readonly MY
+
 # Print the command so that the user knows it; among other things:
 # * whether parallel is used;
 # * what arguments are read;
@@ -14,4 +25,4 @@ time \
     --ungroup \
     --halt 1 \
     -- \
-    mosquito-rebuild1 '-{%}' '{}'
+    "$MY"/"$PROG"1 '-{%}' '{}'

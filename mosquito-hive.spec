@@ -45,13 +45,13 @@ packaged yet, but saved in Git).
 %install
 # Helpers:
 mkdir -p %buildroot%_datadir/%name
-install --preserve-timestamps -m 755 rebuild1.sh -t %buildroot%_datadir/%name/
+install --preserve-timestamps -m 755 rebuild{,1} -t %buildroot%_datadir/%name/
 install --preserve-timestamps -m 644 rebuild-functions.sh -t %buildroot%_datadir/%name/
 
-# Executables to be run by the user:
+# Executables to be run by the user
+# (they need to be symlinks to the place where the helpers are):
 mkdir -p %buildroot%_bindir
-ln -s "$(relative %_datadir/%name/rebuild1.sh %_bindir/_)" -T %buildroot%_bindir/mosquito-rebuild1
-install --preserve-timestamps -m 755 rebuild.sh -T %buildroot%_bindir/mosquito-rebuild
+ln -s "$(relative %_datadir/%name/rebuild %_bindir/_)" -T %buildroot%_bindir/mosquito-rebuild
 
 # For shell.req:
 %global __spec_autodep_custom_pre export BASHOPTS=extglob
