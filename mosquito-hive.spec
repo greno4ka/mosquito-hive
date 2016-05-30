@@ -82,5 +82,3 @@ done
 * Wed May 18 2016 Ivan Zakharyaschev <imz@altlinux.org> 0.1-alt1
 - initial build for ALT Linux Sisyphus.
   (Only mosquito-rebuild is packaged; the rest is WIP.)
-
-
