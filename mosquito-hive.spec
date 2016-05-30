@@ -6,7 +6,7 @@ Summary: rebuild a collection of packages in hasher
 
 License: %gagpl3plus
 Group: Development/Other
-Url: http://git.altlinux.org/people/imz/public/mosquito-hive.git
+Url: http://git.altlinux.org/people/imz/packages/mosquito-hive.git
 Packager: Ivan Zakharyaschev <imz@altlinux.org>
 
 Source: %name-%version.tar
