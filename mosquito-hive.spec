@@ -15,7 +15,8 @@ Requires: hasher
 
 BuildArch: noarch
 BuildPreReq: rpm-build-licenses
-# My scripts use it, and hence shell.req uses it:
+# My scripts use it, and hence shell.req uses it (could be detected by
+# buildreq, but we should use the path forseeing a move between pkgs):
 BuildPreReq: /bin/bash4
 
 %description
