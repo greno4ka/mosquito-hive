@@ -1,7 +1,9 @@
-#!/bin/bash4
+#!/bin/bash4 -eC
+set -o pipefail
 
-
-. "$(dirname "$0")"/rebuild-functions.sh
+MY="$(dirname "$(realpath "$0")")"
+readonly MY
+. "$MY"/rebuild-functions.sh
 
 #set -x
 

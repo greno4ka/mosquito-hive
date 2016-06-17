@@ -1,8 +1,11 @@
-#!/bin/bash4
+#!/bin/bash4 -e
+set -o pipefail
 
 # unswift-task.sh: rebuild built subtasks from a task (in that order)
 
-. "$(dirname "$0")"/rebuild-functions.sh
+MY="$(dirname "$(realpath "$0")")"
+readonly MY
+. "$MY"/rebuild-functions.sh
 
 taskN="$1"
 shift

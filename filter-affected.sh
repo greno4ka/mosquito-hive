@@ -1,20 +1,20 @@
-#!/bin/bash4
+#!/bin/bash4 -eC
+set -o pipefail
 
 #set -x
 
-readonly EVENTS_LOG="$1"
+MY="$(dirname "$(realpath "$0")")"
+readonly MY
 
-readonly MY="$(dirname "$0")"
+readonly EVENTS_LOG="$1"; shift
+AFFECTED="$("$MY"/print-section_affected "$EVENTS_LOG" | cut --fields=1)"
+readonly AFFECTED
 
-readonly affected="$("$MY"/print-section_affected "$EVENTS_LOG" | cut --fields=1)"
-
-cd "$MY"
-
-. rebuild-functions.sh
+. "$MY"/rebuild-functions.sh
 
 while read exactP; do
-    if echo "$affected" \
-	| fgrep -q --line-regexp "$(pkgnameWithoutVerRel "$exactP")"
-    then echo "$exactP"
+    if fgrep -q -x "$(pkgnameWithoutVerRel "$exactP")" <<< "$AFFECTED"
+    then
+	echo "$exactP"
     fi
 done

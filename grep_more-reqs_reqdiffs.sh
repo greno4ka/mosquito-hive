@@ -1,11 +1,13 @@
-#!/bin/bash4
+#!/bin/bash4 -e
+set -o pipefail
 
 readonly current=../grep-current
 readonly previous=~/beehive-logs/2016-04-04/success
 
 readonly PATTERN='^((|\+|-)Requires: |(Adding|Removing) .* dep)'
 
-readonly MY="$(dirname "$0")"
+MY="$(dirname "$(realpath "$0")")"
+readonly MY
 . "$MY"/rebuild-functions.sh
 
 main()
