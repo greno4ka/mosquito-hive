@@ -1,6 +1,8 @@
-#!/bin/bash4 -e
+#!/bin/bash4 -efuC
+set -o pipefail
 
-MY="$(dirname "$(realpath "$0")")"
+MY="$(realpath "$0")"
+MY="${MY%/*}"
 readonly MY
 
 . "$MY"/rebuild-functions.sh
@@ -13,12 +15,11 @@ rebuild1() {
     fi
 
     local num=
-    case "$1" in
+    case "${1-}" in
 	-*([0-9])) num="${1#-}"; shift;;
     esac
 
-    local -r p="$1"
-    shift
+    local -r p="$1"; shift
 
     # Shorter message (without exactP) is more human-readable
     # (and can be printed earlier):
@@ -40,8 +41,11 @@ rebuild1() {
 
     mkdir -p error success
 
-    local -r f="$(getFileForPkgname "$SRPMDIR"/ "$p" .src.rpm)"
-    local -r exactP="$(basename "${f%%.src.rpm}")"
+	local f exactP
+    f="$(getFileForPkgname "$SRPMDIR"/ "$p" .src.rpm)"
+	local -r f
+    exactP="$(basename "${f%%.src.rpm}")"
+	local -r exactP
 
     #echo "$exactP start"
 

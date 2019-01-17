@@ -1,4 +1,4 @@
-#!/bin/bash4 -e
+#!/bin/bash4 -efuC
 set -o pipefail
 
 # How we have been called.
@@ -8,7 +8,8 @@ readonly PROG
 
 # For this to work, the program should be installed into PATH
 # with a symlink to the place where all my scripts are.
-MY="$(dirname "$(realpath "$0")")"
+MY="$(realpath "$0")"
+MY="${MY%/*}"
 readonly MY
 
 # Print the command so that the user knows it; among other things:
