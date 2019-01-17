@@ -59,6 +59,10 @@ for f in rebuild; do
        -T %buildroot%_bindir/mosquito-"$f"
 done
 
+install --preserve-timestamps -m 755 \
+	stripVerRel \
+	-t %buildroot%_bindir/
+
 %files
 %_bindir/*
 %_datadir/%name
@@ -68,6 +72,7 @@ done
 * Thu Jan 17 2019 Ivan Zakharyaschev <imz@altlinux.org> 0.2.2-alt1
 - rebuild1: use altlinux-repolist-utils (with limitations on SRPMDIR)
   instead of shell globs (not effective) to find the SRPM file.
+- stripVerRel: new simple util.
 
 * Fri May 27 2016 Ivan Zakharyaschev <imz@altlinux.org> 0.2.1-alt1
 - hide rebuild1 (the handler for a single arg) from PATH, because a
