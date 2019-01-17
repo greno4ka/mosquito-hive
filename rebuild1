@@ -7,9 +7,9 @@ readonly MY
 
 rebuild1() {
     if [[ -x ./hsh ]]; then
-	local -r HSH=./hsh
+		local -r HSH=./hsh
     else
-	local -r HSH=hsh
+		local -r HSH=hsh
     fi
 
     local num=
@@ -27,10 +27,10 @@ rebuild1() {
     # If there has been a SUCCESSful build already,
     # we want to SKIP based on $p (without ver-rel).
     if [[ -r srpms-to-skip ]] &&
-	fgrep -q --line-regexp "$p" <srpms-to-skip
+		   fgrep -q --line-regexp "$p" <srpms-to-skip
     then
-	echo ${num:+"[$num]"} "$p" rebuild SKIP
-	exit 0
+		echo ${num:+"[$num]"} "$p" rebuild SKIP
+		exit 0
     fi
 
     mkdir -p error success
@@ -52,19 +52,19 @@ rebuild1() {
     # we want to SKIP based on $exactP: perhaps,
     # it has been fixed already in a new release.
     if [[ -r srpms-to-skip ]] &&
-	fgrep -q --line-regexp "$exactP" <srpms-to-skip
+		   fgrep -q --line-regexp "$exactP" <srpms-to-skip
     then
-	echo ${num:+"[$num]"} "$exactP" rebuild SKIP
-	exit 0
+		echo ${num:+"[$num]"} "$exactP" rebuild SKIP
+		exit 0
     fi
 
     local -r out=building$num-"$exactP".log
     if "$HSH" ${num:+--number=$num} ~/hasher$num "$f" &>"$out"; then
-	echo ${num:+"[$num]"} "$exactP" rebuild SUCCESS
-	mv "$out" success/"$exactP"
+		echo ${num:+"[$num]"} "$exactP" rebuild SUCCESS
+		mv "$out" success/"$exactP"
     else
-	echo ${num:+"[$num]"} "$exactP" rebuild ERROR
-	mv "$out" error/"$exactP"
+		echo ${num:+"[$num]"} "$exactP" rebuild ERROR
+		mv "$out" error/"$exactP"
     fi
 
     echo "$exactP" >>srpms-build-attempted
