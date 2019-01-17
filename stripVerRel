@@ -1,10 +1,3 @@
-#!/bin/bash4 -eC
-set -o pipefail
+#!/bin/sed -rf
 
-MY="$(dirname "$(realpath "$0")")"
-readonly MY
-. "$MY"/pkg-names-and-files-globs.sh
-
-while read pkgVerRel; do
-    echo "$(pkgnameWithoutVerRel "$pkgVerRel")"
-done
+s:-[^-]*-[^-]*$::
