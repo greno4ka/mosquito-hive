@@ -67,7 +67,7 @@ either result) are accumulated in `srpms-build-attempted` file in
 current directory. If you want to just skip them on any
 iterations of `mosquito-rebuild`, you can simply:
 
-    ln -sT srpms-build-attempted srpms-to-skip
+    ln -s srpms-build-attempted -T srpms-to-skip
 
 <!-- Local Variables: -->
 <!-- ispell-local-dictionary: "english" -->
