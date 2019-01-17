@@ -20,4 +20,4 @@ set -x
 time \
     xargs -I'{}' \
     -- \
-    "$MY"/"$PROG"1
+    "$MY"/"$PROG"1 '{}'
