@@ -10,7 +10,7 @@ readonly EVENTS_LOG="$1"; shift
 AFFECTED="$("$MY"/print-section_affected "$EVENTS_LOG" | cut --fields=1)"
 readonly AFFECTED
 
-. "$MY"/rebuild-functions.sh
+. "$MY"/pkg-names-and-files-globs.sh
 
 while read exactP; do
     if fgrep -q -x "$(pkgnameWithoutVerRel "$exactP")" <<< "$AFFECTED"

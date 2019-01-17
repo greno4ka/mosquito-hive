@@ -8,7 +8,7 @@ readonly PATTERN='^((|\+|-)Requires: |(Adding|Removing) .* dep)'
 
 MY="$(dirname "$(realpath "$0")")"
 readonly MY
-. "$MY"/rebuild-functions.sh
+. "$MY"/pkg-names-and-files-globs.sh
 
 main()
 {

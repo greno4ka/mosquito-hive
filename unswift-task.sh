@@ -5,7 +5,7 @@ set -o pipefail
 
 MY="$(dirname "$(realpath "$0")")"
 readonly MY
-. "$MY"/rebuild-functions.sh
+. "$MY"/pkg-names-and-files-globs.sh
 
 taskN="$1"
 shift
