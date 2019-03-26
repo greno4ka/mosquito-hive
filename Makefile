@@ -40,7 +40,7 @@ src-list-%: bin-list-%
 	> $@
 
 bin-list-libpython3: events.5.1.log
-	fgrep libpython $< | cut -d# -f1 | sort -u \
+	fgrep libpython $< | cut -d"#" -f1 | sort -u \
 	| grep -v -e '-debuginfo$$' \
 	> $@
 
