@@ -2,6 +2,38 @@ MY=.
 SHELL=/bin/bash4
 export LC_ALL=C
 
+
+all: src-list-python3 src-list-python3.constraints
+	cp -v src-list-python3.buildable{,.orig} ||:
+#	echo python3 >src-list-python3.buildable
+	cp -v src-list-python3.constraints{,.orig} ||:
+	./buildable-closure.sh $<
+
+src-list-python3: events.5.1.log
+	./print-section_affected events.5.1.log \
+	| ./strip-comments-from-affected.sh \
+	| sort -u \
+	>$@
+
+src-list-%.constraints: src-ufb-% src-list-FTBFS
+	cat $^ \
+	| sort -k1 \
+	>$@
+
+# Sometimes you'll need to update it.
+ufb-1.xz:
+	rm -f $@
+	wget http://git.altlinux.org/beehive/stats/Sisyphus-x86_64/$@
+
+ftbfs-since_%:
+	wget http://git.altlinux.org/beehive/stats/Sisyphus-$*/ftbfs-since
+	mv -vf ftbfs-since $@
+
+src-list-FTBFS: ftbfs-since_x86_64 ftbfs-since_i586
+	cat $^ \
+	| sort -k1 -u \
+	>$@
+
 ufb-1-%: src-list-% ufb-1.xz
 	xzcat ufb-1.xz | $(MY)/restrict-rel-1 $< > $@
 
@@ -43,6 +75,14 @@ bin-list-libpython3: events.5.1.log
 	fgrep libpython $< | cut -d"#" -f1 | sort -u \
 	| grep -v -e '-debuginfo$$' \
 	> $@
+
+# All binary packages with unmets:
+bin-list-python3: events.5.1.log
+	./print-section_unmets $< \
+	| cut -d"#" -f1 | sort -u \
+        | grep -v -e '-debuginfo$$' \
+        > $@
+
 
 bin-list-python3_too_early: bin-list-libpython3 bin-list-python3_so
 	cat $^ \
