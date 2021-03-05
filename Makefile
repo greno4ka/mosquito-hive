@@ -1,6 +1,6 @@
 MY=.
 SHELL=/bin/bash4
-#LC_ALL=C
+export LC_ALL=C
 
 ufb-1-%: src-list-% ufb-1.xz
 	xzcat ufb-1.xz | $(MY)/restrict-rel-1 $< > $@
