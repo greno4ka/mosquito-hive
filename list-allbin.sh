@@ -3,8 +3,8 @@ set -e
 set -o pipefail
 
 sort -u \
-| join - /ALT/Sisyphus/files/list/src.list -o 2.3 \
+| join - /space/ALT/Sisyphus/files/list/src.list -o 2.3 \
 | sort -u \
-| join -1 5 <(sort -k5 </ALT/Sisyphus/files/list/bin.list) - \
+| join -1 5 <(sort -k5 </space/ALT/Sisyphus/files/list/bin.list) - \
     -o 1.1 \
 | egrep -v -e '-debuginfo$$'

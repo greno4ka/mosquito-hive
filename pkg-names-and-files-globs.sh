@@ -20,7 +20,7 @@ getRPMForPkgnames() {
     local p
     for p in "$@"; do
 	getFileForPkgname \
-	    '/ALT/Sisyphus/@(x86_64|noarch)/RPMS.classic'/ \
+	    '/space/ALT/Sisyphus/@(x86_64|noarch)/RPMS.classic'/ \
 	    "$p" \
 	    '.*([^.]).rpm'
     done

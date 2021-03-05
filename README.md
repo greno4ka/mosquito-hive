@@ -31,7 +31,7 @@ packaged yet, but saved in Git).
 The packages are given by their names as lines on stdin.
 
 `SRPMDIR` environment variable specifies the place to search for the
-.src.rpm files (`/ALT/Sisyphus/files/SRPMS` by default, if `SRPMDIR` is
+.src.rpm files (`/space/ALT/Sisyphus/files/SRPMS` by default, if `SRPMDIR` is
 unset).
 
 `hsh` is run in `~/hasher/` with your default configuration. If you
