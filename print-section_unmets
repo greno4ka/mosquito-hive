@@ -2,5 +2,5 @@
 
 readonly EVENTS_LOG="$1"
 
-sed -e '/x86_64: NEW unmet dependencies detected/,/ACLs of affected packages:/ { p; }; d' < "$EVENTS_LOG" \
-| sed -e '1d; $d'
+sed -re '/x86_64: NEW unmet dependencies detected/,/(i586|ppc64le|aarch64): NEW unmet dependencies detected|ACLs of affected packages.*:/ { p; }; d' < "$EVENTS_LOG" \
+| sed -re '1d; $d'

@@ -2,5 +2,5 @@
 
 readonly EVENTS_LOG="$1"
 
-sed -e '/ACLs of affected packages:/,$ { p; }; d' < "$EVENTS_LOG" \
+sed -e '/ACLs of affected packages.*:/,$ { p; }; d' < "$EVENTS_LOG" \
 | sed -e '1d; /\t/ {p ;}; d'
