@@ -19,6 +19,6 @@ readonly MY
 set -x
 
 time \
-    xargs -I'{}' \
+    parallel --line-buffer -j16 --load 15 -I'{}' \
     -- \
-    "$MY"/"$PROG"1 '{}'
+    "$MY"/"$PROG"1 -'{%}' '{}'
