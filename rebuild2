@@ -1,0 +1,40 @@
+#!/bin/bash4 -efuC
+set -o pipefail
+
+MY="$(realpath "$0")"
+MY="${MY%/*}"
+readonly MY
+
+repos="/home/grenka/repos"
+mosquito_dir="/home/grenka/mosquito-hive"
+
+rebuild2() {
+    local -r HSH=gear-hsh
+
+    local num=
+    case "${1-}" in
+        # The pattern is not precise (wanted: all digits)
+        -[0-9]*) num="${1#-}"; num="$(( num - 1 ))"; shift;;
+    esac
+
+    local -r package="$1"; shift
+
+    # Shorter message (without exactP) is more human-readable
+    # (and can be printed earlier):
+    echo ${num:+"[$num]"} "$package" rebuild start
+
+    mkdir -p error success
+
+    local -r out=$mosquito_dir/building$num-"$package".log
+    pushd "$repos/$package"  >/dev/null 2>&1
+    if "$HSH" ${num:+--number=$num} ~/hasher$num &>"$out"; then
+        echo ${num:+"[$num]"} "$package" rebuild SUCCESS
+        mv "$out" $mosquito_dir/success/"$package"
+    else
+        echo ${num:+"[$num]"} "$package" rebuild ERROR
+        mv "$out" $mosquito_dir/error/"$package"
+    fi
+    popd  >/dev/null 2>&1
+}
+
+rebuild2 "$@"
